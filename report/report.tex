@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\geometry{a4paper, margin=1in}
+
+\title{Simulation of Lagrange Points in the Earth-Moon System}
+\author{kcyin}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report presents the theoretical background and computational results for the simulation of Lagrange points in the Earth-Moon system. We derive the equations of motion in a rotating reference frame and numerically solve for the locations of the five Lagrange points. Furthermore, we simulate the trajectory of a satellite placed near a Lagrange point to observe its stability.
+\end{abstract}
+
+\section{Introduction}
+The Lagrange points are positions in an orbital configuration of two large bodies where a small object affected only by gravity can theoretically be stationary relative to the two larger objects. This report focuses on the Earth-Moon system, a classic example of the Circular Restricted Three-Body Problem (CRTBP).
+
+\section{Theoretical Background}
+\subsection{The Circular Restricted Three-Body Problem}
+We consider two large masses, $M_1$ (Earth) and $M_2$ (Moon), moving in circular orbits around their common center of mass. A third body (satellite) with negligible mass $m$ moves in the same plane, influenced by the gravitational fields of $M_1$ and $M_2$.
+
+\subsection{Equations of Motion in a Rotating Frame}
+To simplify the problem, we use a reference frame that rotates with the same angular velocity $\omega$ as the two large bodies. In this frame, the positions of Earth and Moon are fixed. The normalized equations of motion for the satellite at position $(x, y)$ are:
+\begin{align}
+    \ddot{x} - 2\omega\dot{y} - \omega^2 x &= -\frac{G M_1 (x - x_1)}{r_1^3} - \frac{G M_2 (x - x_2)}{r_2^3} \\
+    \ddot{y} + 2\omega\dot{x} - \omega^2 y &= -\frac{G M_1 y}{r_1^3} - \frac{G M_2 y}{r_2^3}
+\end{align}
+where $r_1$ and $r_2$ are the distances from the satellite to the Earth and Moon, respectively. The terms $2\omega\dot{y}$ and $2\omega\dot{x}$ represent the Coriolis force.
+
+\section{Computational Method and Results}
+\subsection{Finding the Lagrange Points}
+The Lagrange points are the equilibrium points in the rotating frame where the gravitational and centrifugal forces balance, resulting in zero acceleration. We find these points by numerically solving for $\ddot{x} = 0$ and $\ddot{y} = 0$.
+
+The computed coordinates of the five Lagrange points (in the normalized system where the Earth-Moon distance is 1) are:
+\begin{itemize}
+    \item L1: (TODO: Insert x, y from your simulation)
+    \item L2: (TODO: Insert x, y from your simulation)
+    \item L3: (TODO: Insert x, y from your simulation)
+    \item L4: (TODO: Insert x, y from your simulation)
+    \item L5: (TODO: Insert x, y from your simulation)
+\end{itemize}
+
+\subsection{Core Simulation Code}
+The following Python code was used to define the equations of motion for the simulation.
+\begin{lstlisting}[language=Python, caption={Equations of Motion in Python}]
+def equations_of_motion(t, y):
+    x, y_pos, vx, vy = y
+    
+    r1 = np.sqrt((x + mu)**2 + y_pos**2)
+    r2 = np.sqrt((x - 1 + mu)**2 + y_pos**2)
+    
+    ax = 2 * omega * vy + omega**2 * x - G * M_earth * (x + mu) / (R**3 * r1**3) - G * M_moon * (x - 1 + mu) / (R**3 * r2**3)
+    ay = -2 * omega * vx + omega**2 * y_pos - G * M_earth * y_pos / (R**3 * r1**3) - G * M_moon * y_pos / (R**3 * r2**3)
+    
+    return [vx, vy, ax, ay]
+\end{lstlisting}
+
+\subsection{Satellite Trajectory Simulation}
+We simulated the trajectory of a satellite placed near the L4 point. The resulting trajectory is shown in Figure \ref{fig:trajectory}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../figures/lagrange_trajectory.png}
+    \caption{Trajectory of a satellite placed near the L4 Lagrange point.}
+    \label{fig:trajectory}
+\end{figure}
+
+\section{Conclusion}
+This project successfully simulated the Lagrange points in the Earth-Moon system and visualized the trajectory of a satellite. The results demonstrate the complex but predictable dynamics governed by the principles of the three-body problem.
+
+\end{document}
